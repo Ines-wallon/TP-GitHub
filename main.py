@@ -6,6 +6,10 @@ Created on Tue Dec  8 10:03:59 2026
 """
 
 # Gestionnaire de notes - TP CN3 GitHub
+import os
+
+# Le fichier de sauvegarde est placé dans le même dossier que main.py
+FICHIER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "notes.txt")
 
 def afficher_menu():
     print("\n=== Gestionnaire de notes ===")
@@ -14,10 +18,26 @@ def afficher_menu():
     print("3. Afficher les statistiques")
     print("4. Quitter")
 
+def charger_notes():
+    # Lit les notes enregistrées ; renvoie une liste vide si le fichier n'existe pas
+    notes = []
+    if os.path.exists(FICHIER):
+        with open(FICHIER, "r") as f:
+            for ligne in f:
+                notes.append(float(ligne.strip()))
+    return notes
+
+def sauvegarder_notes(notes):
+    # Écrit toutes les notes dans le fichier, une par ligne
+    with open(FICHIER, "w") as f:
+        for note in notes:
+            f.write(str(note) + "\n")
+
 def ajouter_note(notes):
     note = float(input("Entrez la note (sur 20) : "))
     notes.append(note)
-    print("Note ajoutée :", note)
+    sauvegarder_notes(notes)
+    print("Note ajoutée et sauvegardée :", note)
 
 def afficher_statistiques(notes):
     # On vérifie qu'il y a au moins une note pour éviter une division par zéro
@@ -31,7 +51,8 @@ def afficher_statistiques(notes):
     print("Moins bonne note :", min(notes))
 
 def main():
-    notes = []  # liste qui contient toutes les notes saisies
+    notes = charger_notes()  # on récupère les notes des sessions précédentes
+    print(len(notes), "note(s) chargée(s).")
     while True:
         afficher_menu()
         choix = input("Votre choix : ")
