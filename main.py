@@ -34,7 +34,16 @@ def sauvegarder_notes(notes):
             f.write(str(note) + "\n")
 
 def ajouter_note(notes):
-    note = float(input("Entrez la note (sur 20) : "))
+    saisie = input("Entrez la note (sur 20) : ")
+    saisie = saisie.replace(",", ".")  # accepte 14,5 comme 14.5
+    try:
+        note = float(saisie)
+    except ValueError:
+        print("Erreur : veuillez entrer un nombre.")
+        return
+    if note < 0 or note > 20:
+        print("Erreur : la note doit être comprise entre 0 et 20.")
+        return
     notes.append(note)
     sauvegarder_notes(notes)
     print("Note ajoutée et sauvegardée :", note)
